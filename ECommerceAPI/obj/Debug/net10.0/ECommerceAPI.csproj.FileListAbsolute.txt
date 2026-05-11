@@ -62,3 +62,4 @@
 /Users/alexsmarandache/Downloads/ECommerceCart/ECommerceAPI/obj/Debug/net10.0/ECommerceAPI.pdb
 /Users/alexsmarandache/Downloads/ECommerceCart/ECommerceAPI/obj/Debug/net10.0/ECommerceAPI.genruntimeconfig.cache
 /Users/alexsmarandache/Downloads/ECommerceCart/ECommerceAPI/obj/Debug/net10.0/ref/ECommerceAPI.dll
+/Users/alexsmarandache/Downloads/ECommerceCart/ECommerceAPI/obj/Debug/net10.0/ECommerceAPI.sourcelink.json

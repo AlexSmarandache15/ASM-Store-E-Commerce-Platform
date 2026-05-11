@@ -170,7 +170,7 @@ Open **http://localhost:4200** in your browser.
 npm run test -- --watch=false
 ```
 
-Covers components and services (25 total tests), properly mocking `ActivatedRoute` and `HttpClient`. All tests are verified and fully passing!
+Covers components and services (29 total tests), properly mocking `ActivatedRoute` and `HttpClient`. All tests are verified and fully passing!
 
 ---
 

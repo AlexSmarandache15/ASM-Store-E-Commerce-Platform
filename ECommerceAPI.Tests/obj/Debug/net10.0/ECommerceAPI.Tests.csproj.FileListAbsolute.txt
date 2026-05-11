@@ -140,3 +140,4 @@
 /Users/alexsmarandache/Downloads/ECommerceCart/ECommerceAPI.Tests/obj/Debug/net10.0/ECommerceAPI.Tests.pdb
 /Users/alexsmarandache/Downloads/ECommerceCart/ECommerceAPI.Tests/obj/Debug/net10.0/ECommerceAPI.Tests.genruntimeconfig.cache
 /Users/alexsmarandache/Downloads/ECommerceCart/ECommerceAPI.Tests/obj/Debug/net10.0/ref/ECommerceAPI.Tests.dll
+/Users/alexsmarandache/Downloads/ECommerceCart/ECommerceAPI.Tests/obj/Debug/net10.0/ECommerceAPI.Tests.sourcelink.json
