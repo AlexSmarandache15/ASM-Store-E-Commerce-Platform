@@ -1,0 +1,37 @@
+<div class="confirm-page">
+  @if (order()) {
+    <div class="confirm-card">
+      <div class="success-icon">✅</div>
+      <h1>Order Placed!</h1>
+      <p class="subtitle">Thank you for your purchase</p>
+
+      <div class="order-details">
+        <div class="detail-row">
+          <span>Order ID</span>
+          <span class="val">#{{ order().orderId }}</span>
+        </div>
+        <div class="detail-row">
+          <span>Total Paid</span>
+          <span class="val price">{{ order().totalPrice | number:'1.2-2' }} RON</span>
+        </div>
+        <div class="detail-row">
+          <span>Status</span>
+          <span class="val status">{{ order().status }}</span>
+        </div>
+        <div class="detail-row">
+          <span>Date</span>
+          <span class="val">{{ order().createdAt | date:'medium' }}</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a routerLink="/products" class="btn-primary">Continue Shopping</a>
+      </div>
+    </div>
+  } @else {
+    <div class="not-found">
+      <p>No order information found.</p>
+      <a routerLink="/products" class="btn-primary">Go to Products</a>
+    </div>
+  }
+</div>

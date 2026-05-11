@@ -1,0 +1,76 @@
+<div class="product-list-page">
+  <div class="page-header">
+    <h1>Product Catalog</h1>
+    <p>Discover our curated collection</p>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading products...</p>
+    </div>
+  } @else if (error()) {
+    <div class="error-state">
+      <span class="error-icon">⚠️</span>
+      <p>{{ error() }}</p>
+    </div>
+  } @else {
+    <!-- Filters and Sort -->
+    <div class="filters-container" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <div class="category-filter" style="margin-bottom: 0;">
+        @for (cat of categories(); track cat) {
+          <button
+            class="cat-btn"
+            [class.active]="selectedCategory() === cat"
+            (click)="setCategory(cat)">
+            {{ cat }}
+          </button>
+        }
+      </div>
+
+      <div class="sort-container" style="display: flex; align-items: center; gap: 0.5rem;">
+        <label for="sort-select" style="font-weight: 500;">Sort by:</label>
+        <select id="sort-select" (change)="onSortChange($event)" style="padding: 0.5rem 1rem; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); color: var(--text-color); cursor: pointer; outline: none;">
+          <option value="default" [selected]="sortDirection() === null">➖ Default</option>
+          <option value="asc" [selected]="sortDirection() === 'asc'">⬆️ Price: Low to High</option>
+          <option value="desc" [selected]="sortDirection() === 'desc'">⬇️ Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid">
+      @for (product of filteredProducts; track trackById($index, product)) {
+        <div class="product-card">
+          <div class="product-image-wrap">
+            <img
+              [src]="product.imageUrl || ''"
+              [alt]="product.name"
+              class="product-image"
+              (error)="$any($event.target).style.display='none'; $any($event.target).nextElementSibling.style.display='flex'"
+            />
+            <div class="no-img-placeholder" style="display:none">
+              <span>👕</span>
+              <p>{{ product.name }}</p>
+            </div>
+            <span class="category-badge">{{ product.category }}</span>
+          </div>
+          <div class="product-info">
+            <h3>{{ product.name }}</h3>
+            <p class="description">{{ product.description }}</p>
+            <div class="product-footer">
+              <span class="price">{{ product.price | number:'1.0-0' }} RON</span>
+              <button
+                class="add-btn"
+                [class.added]="addedId() === product.id"
+                (click)="addToCart(product)"
+                id="add-to-cart-{{ product.id }}">
+                {{ addedId() === product.id ? '✓ Added!' : 'Add to Cart' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

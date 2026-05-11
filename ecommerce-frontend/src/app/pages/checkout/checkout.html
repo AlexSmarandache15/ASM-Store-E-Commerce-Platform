@@ -1,0 +1,101 @@
+<div class="checkout-page">
+  <div class="checkout-grid">
+    <!-- Shipping Form -->
+    <div class="checkout-form-section">
+      <h1>Checkout</h1>
+      <p class="subtitle">Enter your shipping details</p>
+
+      @if (!isLoggedIn) {
+        <div class="auth-warning">
+          ⚠️ You need to <a routerLink="/login">login</a> before placing an order.
+        </div>
+      }
+
+      @if (error()) {
+        <div class="alert-error">{{ error() }}</div>
+      }
+
+      <form (ngSubmit)="placeOrder()" class="shipping-form">
+        <div class="form-group">
+          <label for="address">Street Address *</label>
+          <input
+            id="address"
+            type="text"
+            [ngModel]="address()"
+            (ngModelChange)="address.set($event)"
+            name="address"
+            placeholder="123 Main Street"
+            required
+          />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city">City *</label>
+            <input
+              id="city"
+              type="text"
+              [ngModel]="city()"
+              (ngModelChange)="city.set($event)"
+              name="city"
+              placeholder="Bucharest"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="zipCode">Zip Code *</label>
+            <input
+              id="zipCode"
+              type="text"
+              [ngModel]="zipCode()"
+              (ngModelChange)="zipCode.set($event)"
+              name="zipCode"
+              placeholder="010011"
+              required
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="country">Country *</label>
+          <input
+            id="country"
+            type="text"
+            [ngModel]="country()"
+            (ngModelChange)="country.set($event)"
+            name="country"
+            placeholder="Romania"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="btn-place-order"
+          id="place-order-btn"
+          [disabled]="loading() || !isLoggedIn || cartService.items().length === 0">
+          @if (loading()) {
+            <span class="spinner-inline"></span> Processing...
+          } @else {
+            🎉 Place Order
+          }
+        </button>
+      </form>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="order-summary">
+      <h2>Order Summary</h2>
+      @for (item of cartService.items(); track item.product.id) {
+        <div class="summary-item">
+          <span>{{ item.product.name }} ×{{ item.quantity }}</span>
+          <span>{{ (item.product.price * item.quantity) | number:'1.0-0' }} RON</span>
+        </div>
+      }
+      <div class="summary-divider"></div>
+      <div class="summary-total">
+        <span>Total (recalculated by server)</span>
+        <span class="total-val">{{ cartService.total() | number:'1.0-0' }} RON</span>
+      </div>
+      <p class="price-note">⚙️ Final price verified server-side</p>
+    </div>
+  </div>
+</div>

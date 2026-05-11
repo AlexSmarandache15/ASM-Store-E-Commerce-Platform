@@ -1,0 +1,63 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>🛒 ASM Store</h1>
+      <h2>Create Account</h2>
+      <p>Join us and start shopping</p>
+    </div>
+
+    @if (error()) {
+      <div class="alert-error">{{ error() }}</div>
+    }
+
+    <form (ngSubmit)="register()" class="auth-form">
+      <div class="form-group">
+        <label for="reg-name">Full Name</label>
+        <input
+          id="reg-name"
+          type="text"
+          [ngModel]="name()"
+          (ngModelChange)="name.set($event)"
+          name="name"
+          placeholder="John Doe"
+          autocomplete="name"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Email Address</label>
+        <input
+          id="reg-email"
+          type="email"
+          [ngModel]="email()"
+          (ngModelChange)="email.set($event)"
+          name="email"
+          placeholder="john@example.com"
+          autocomplete="email"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="reg-password">Password</label>
+        <input
+          id="reg-password"
+          type="password"
+          [ngModel]="password()"
+          (ngModelChange)="password.set($event)"
+          name="password"
+          placeholder="Minimum 6 characters"
+          autocomplete="new-password"
+          required
+        />
+      </div>
+
+      <button type="submit" id="register-btn" [disabled]="loading() || !isFormValid()">
+        @if (loading()) { Creating account... } @else { Create Account }
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+  </div>
+</div>
