@@ -43,6 +43,35 @@ Open **http://localhost:4200** to see the ASM Store!
 
 ---
 
+## 📸 Screenshots
+
+### 1. Product Catalog & Sorting (Dark Mode)
+*Showcasing the reactive product grid with custom sorting functionality.*
+
+<img width="800" alt="Product Catalog Dark" src="https://github.com/user-attachments/assets/6664bfd5-f521-48b5-9c78-f72562e49ef9" />
+
+### 2. Product Catalog (Light Mode)
+*The seamless Light Mode experience, instantly switchable via the navigation bar.*
+
+<img width="800" alt="Product Catalog Light" src="https://github.com/user-attachments/assets/60735df2-6126-426f-8618-fc6d4e6157b0" />
+
+### 3. Shopping Cart & Dynamic State (Dark Mode)
+*Angular Signals power real-time updates for cart totals and badge counters.*
+
+<img width="800" alt="Shopping Cart Dark" src="https://github.com/user-attachments/assets/dad523c4-a32c-47b6-ace6-122d36f78ff6" />
+
+### 4. Checkout & Validation (Light Mode)
+*Strict form validation and independent server-side price recalculation.*
+
+<img width="800" alt="Checkout Validation" src="https://github.com/user-attachments/assets/6d9329a2-fda2-44a3-b400-cf5c4f5e62fd" />
+
+### 5. Secure Authentication
+*Modern Register and Login views with reactive field validation.*
+
+<img width="400" alt="Secure Authentication" src="https://github.com/user-attachments/assets/0363eb6e-f0a0-4b89-b315-e356cb06a12d" />
+
+---
+
 ## 1. Database Setup
 
 You can populate the database using the provided SQL script **OR** by restoring the `.bak` file.
@@ -219,8 +248,10 @@ The navbar cart badge updates **instantly** and reactively whenever a product is
 
 ```
 ECommerceCart/
+├── docker-compose.yml          # Container orchestration (SQL, API, Frontend)
 ├── database/
-│   └── schema.sql              # MS SQL schema + seed data
+│   ├── ECommerceDB.bak         # Full database backup with seeded products
+│   └── schema.sql              # Fallback SQL schema + seed script
 ├── ECommerceAPI/               # .NET Web API
 │   ├── Controllers/            # AuthController, ProductsController, OrdersController
 │   ├── DTOs/                   # Request/Response records
